@@ -22,6 +22,13 @@ for p in PK:
 json.dump(_light,open(OUT+'/data/trips.json','w'),ensure_ascii=False,separators=(',',':'))
 for c,v in _det.items(): json.dump(v,open(OUT+'/data/city-'+re.sub(r'[^a-z0-9]+','-',c.lower()).strip('-')+'.json','w'),ensure_ascii=False,separators=(',',':'))
 open(OUT+'/CNAME','w').write('kfgo.in\n')
+# Short links that forward elsewhere (used in customer WhatsApp messages), e.g. kfgo.in/channel
+SHORT_LINKS={'channel':'https://whatsapp.com/channel/0029VbCrLe04IBhMqNn4Yn3c'}
+for _k,_u in SHORT_LINKS.items():
+    os.makedirs(OUT+'/'+_k, exist_ok=True)
+    open(OUT+'/'+_k+'/index.html','w').write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>kfGo</title><meta name="robots" content="noindex">'
+      '<meta http-equiv="refresh" content="0; url='+_u+'"><link rel="canonical" href="'+_u+'"><script>location.replace('+json.dumps(_u)+')</script></head>'
+      '<body><p>Opening <a href="'+_u+'">kfGo</a>...</p></body></html>')
 NT=len(_light); NC=len(set((t['city'],t['state']) for t in _light)); NS=len(set(t['state'] for t in _light))
 WHERE = 'Kerala' if NS==1 else f'{NS} states'
 NTR = f'{NT//10*10}+' if NT>=20 else str(NT)
